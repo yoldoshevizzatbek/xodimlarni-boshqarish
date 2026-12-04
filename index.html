@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xodimlarni Boshqarish Tizimi — Yo'ldoshov Izzatbek</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F1F5F9;
+      --surface: #FFFFFF;
+      --navy: #0F172A;
+      --primary: #2563EB;
+      --indigo: #4F46E5;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --ok-bg: #DCFCE7;
+      --ok-fg: #15803D;
+      --warn-bg: #FEF3C7;
+      --warn-fg: #B45309;
+      --danger-bg: #FEE2E2;
+      --danger-fg: #B91C1C;
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+
+    .topbar {
+      background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #2563EB 100%);
+      color: #fff; padding: 22px 28px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1240px; margin: 0 auto; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-icon {
+      width: 46px; height: 46px; border-radius: 12px; background: rgba(255,255,255,0.14);
+      backdrop-filter: blur(8px); display: grid; place-items: center; font-size: 1.45rem;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    .brand h1 { margin: 0; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand p { margin: 2px 0 0; font-size: 0.85rem; color: #CBD5E1; }
+    .user-pill {
+      display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2); padding: 8px 14px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 500;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 8px #4ADE80; }
+
+    .container { max-width: 1240px; margin: 24px auto 48px; padding: 0 20px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 20px; box-shadow: var(--shadow); display: flex; justify-content: space-between; align-items: center;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .kpi:hover { transform: translateY(-2px); box-shadow: 0 10px 26px -4px rgba(15,23,42,0.1); }
+    .kpi-label { font-size: 0.8rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 1.7rem; font-weight: 800; color: var(--navy); margin-top: 4px; }
+    .kpi-ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 1.3rem; background: #EFF6FF; }
+
+    .forms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; margin-bottom: 24px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; box-shadow: var(--shadow); }
+    .card-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .card-head h2 { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--navy); }
+    .field-group { display: flex; flex-direction: column; gap: 10px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    input, select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px;
+      font-size: 0.92rem; background: #F8FAFC; color: var(--text); outline: none;
+    }
+    input:focus, select:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+
+    button { padding: 10px 16px; border: none; border-radius: 9px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--indigo)); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 7px; }
+    .btn-ghost { background: #F1F5F9; color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { background: #E2E8F0; }
+    .btn-ok { background: var(--ok-bg); color: var(--ok-fg); }
+    .btn-danger { background: var(--danger-bg); color: var(--danger-fg); }
+
+    .toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .search-box { max-width: 240px; padding: 7px 12px; font-size: 0.86rem; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab { padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; background: #F1F5F9; color: var(--muted); border: none; cursor: pointer; }
+    .tab.active { background: var(--navy); color: #fff; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th {
+      background: #F8FAFC; color: var(--muted); font-size: 0.78rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.04em; text-align: left;
+      padding: 11px 12px; border-bottom: 2px solid var(--border);
+    }
+    td { padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tr:hover td { background: #F8FAFC; }
+
+    .badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+    .b-ok { background: var(--ok-bg); color: var(--ok-fg); }
+    .b-warn { background: var(--warn-bg); color: var(--warn-fg); }
+    .b-danger { background: var(--danger-bg); color: var(--danger-fg); }
+
+    #toast {
+      position: fixed; bottom: 24px; right: 24px; background: var(--navy); color: #fff;
+      padding: 12px 18px; border-radius: 10px; font-size: 0.9rem; font-weight: 500;
+      box-shadow: 0 10px 30px rgba(15,23,42,0.25); opacity: 0; pointer-events: none;
+      transform: translateY(10px); transition: all 0.22s ease; z-index: 100;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">🏢</div>
+        <div>
+          <h1>Xodimlarni Boshqarish Tizimi</h1>
+          <p>Xodimlar, lavozimlar, bo'limlar, ishga kelish va ta'tillar nazorati</p>
+        </div>
+      </div>
+      <div class="user-pill">
+        <span class="dot"></span>
+        <span>Yo'ldoshov Izzatbek • 233-guruh</span>
+        <button class="btn-sm btn-ghost" style="margin-left:6px;background:rgba(255,255,255,0.18);color:#fff;border-color:rgba(255,255,255,0.25)" onclick="resetDemo()">Demo tiklash</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpis">
+      <div class="kpi">
+        <div><div class="kpi-label">Jami xodimlar</div><div class="kpi-val" id="kpi-emps">0</div></div>
+        <div class="kpi-ico">👥</div>
+      </div>
+      <div class="kpi">
+        <div><div class="kpi-label">Bo'limlar</div><div class="kpi-val" id="kpi-depts">0</div></div>
+        <div class="kpi-ico">🏛️</div>
+      </div>
+      <div class="kpi">
+        <div><div class="kpi-label">Bugun ishda</div><div class="kpi-val" id="kpi-present">0</div></div>
+        <div class="kpi-ico">✅</div>
+      </div>
+      <div class="kpi">
+        <div><div class="kpi-label">Kutilayotgan ta'til</div><div class="kpi-val" id="kpi-leaves">0</div></div>
+        <div class="kpi-ico">🌴</div>
+      </div>
+    </section>
+
+    <section class="forms-grid">
+      <div class="card">
+        <div class="card-head"><h2>👤 Yangi xodim qo'shish</h2></div>
+        <div class="field-group">
+          <input id="e-name" placeholder="Xodim F.I.Sh." />
+          <div class="row-2">
+            <select id="e-dept">
+              <option value="IT bo'limi">IT bo'limi</option>
+              <option value="Moliya bo'limi">Moliya bo'limi</option>
+              <option value="HR bo'limi">HR bo'limi</option>
+              <option value="Marketing">Marketing</option>
+            </select>
+            <input id="e-pos" placeholder="Lavozimi" />
+          </div>
+          <div class="row-2">
+            <input id="e-sal" type="number" min="50000" step="10000" value="250000" placeholder="Kunlik maosh (so'm)" />
+            <input id="e-days" type="number" min="0" max="28" value="22" placeholder="Ishlagan kunlar" />
+          </div>
+          <button class="btn-primary" onclick="addEmployee()">Xodimni qo'shish</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>🌴 Ta'til so'rovi yuborish</h2></div>
+        <div class="field-group">
+          <select id="l-emp"></select>
+          <div class="row-2">
+            <input id="l-days" type="number" min="1" max="28" value="5" placeholder="Kunlar soni" />
+            <input id="l-reason" placeholder="Sababi (masalan: Yillik ta'til)" />
+          </div>
+          <button class="btn-primary" onclick="requestLeave()">So'rov yuborish</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom:22px;">
+      <div class="card-head">
+        <h2>👥 Xodimlar, bo'limlar va davomat hisobi</h2>
+        <input class="search-box" id="emp-search" placeholder="Ism, bo'lim yoki lavozim..." oninput="render()" />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Xodim</th><th>Bo'lim</th><th>Lavozim</th><th>Ishlagan kun</th><th>Ta'til qoldig'i</th><th>Hisoblangan maosh</th><th>Davomat</th></tr></thead>
+          <tbody id="tbl-emps"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>📋 Ta'tillar boshqaruvi</h2>
+        <div class="tabs">
+          <button class="tab active" onclick="setFilter('all', this)">Barchasi</button>
+          <button class="tab" onclick="setFilter('Kutilmoqda', this)">Kutilmoqda</button>
+          <button class="tab" onclick="setFilter('Tasdiqlandi', this)">Tasdiqlandi</button>
+          <button class="tab" onclick="setFilter('Rad etildi', this)">Rad etildi</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Xodim</th><th>Bo'lim</th><th>Kunlar</th><th>Sabab</th><th>Holat</th><th>Amallar</th></tr></thead>
+          <tbody id="tbl-leaves"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "xodimlar_izzatbek_v1";
+    let leaveFilter = "all";
+
+    const DEFAULT_DATA = {
+      employees: [
+        { id: 1, name: "Yo'ldoshov Izzatbek", dept: "IT bo'limi", pos: "Backend dasturchi", salary: 300000, worked: 22, leaveBal: 24, presentToday: true },
+        { id: 2, name: "Karimova Madina", dept: "HR bo'limi", pos: "HR menejer", salary: 240000, worked: 21, leaveBal: 18, presentToday: true },
+        { id: 3, name: "Sattorov Jamshid", dept: "Moliya bo'limi", pos: "Bosh hisobchi", salary: 280000, worked: 20, leaveBal: 20, presentToday: false }
+      ],
+      leaves: [
+        { id: 1, empId: 2, days: 5, reason: "Yillik rejaviy ta'til", status: "Kutilmoqda" },
+        { id: 2, empId: 3, days: 3, reason: "Oilaviy sabab", status: "Tasdiqlandi" }
+      ]
+    };
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || structuredClone(DEFAULT_DATA);
+
+    function notify(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      render();
+    }
+
+    function resetDemo() {
+      state = structuredClone(DEFAULT_DATA);
+      save();
+      notify("Demo ma'lumotlar tiklandi!");
+    }
+
+    function addEmployee() {
+      const name = document.getElementById("e-name").value.trim();
+      const dept = document.getElementById("e-dept").value;
+      const pos = document.getElementById("e-pos").value.trim() || "Mutaxassis";
+      const salary = Math.max(50000, parseFloat(document.getElementById("e-sal").value) || 200000);
+      const worked = Math.min(31, Math.max(0, parseInt(document.getElementById("e-days").value, 10) || 0));
+      if (!name) return notify("Xodim F.I.Sh. ni kiriting!");
+      state.employees.push({ id: Date.now(), name, dept, pos, salary, worked, leaveBal: 24, presentToday: true });
+      document.getElementById("e-name").value = "";
+      document.getElementById("e-pos").value = "";
+      save();
+      notify(`${name} tizimga qo'shildi!`);
+    }
+
+    function toggleAttendance(empId) {
+      const emp = state.employees.find(e => e.id === empId);
+      if (!emp) return;
+      emp.presentToday = !emp.presentToday;
+      if (emp.presentToday && emp.worked < 31) emp.worked += 1;
+      save();
+      notify(`${emp.name} davomati yangilandi!`);
+    }
+
+    function requestLeave() {
+      const empId = parseInt(document.getElementById("l-emp").value, 10);
+      const days = Math.min(28, Math.max(1, parseInt(document.getElementById("l-days").value, 10) || 1));
+      const reason = document.getElementById("l-reason").value.trim() || "Yillik ta'til";
+      const emp = state.employees.find(e => e.id === empId);
+      if (!emp) return;
+      if (days > emp.leaveBal) return notify(`Ta'til qoldig'i yetarli emas (Qoldiq: ${emp.leaveBal} kun)!`);
+      state.leaves.unshift({ id: Date.now(), empId, days, reason, status: "Kutilmoqda" });
+      document.getElementById("l-reason").value = "";
+      save();
+      notify("Ta'til so'rovi yuborildi!");
+    }
+
+    function handleLeave(id, approve) {
+      const lv = state.leaves.find(l => l.id === id);
+      if (!lv || lv.status !== "Kutilmoqda") return;
+      const emp = state.employees.find(e => e.id === lv.empId);
+      if (approve) {
+        if (!emp || lv.days > emp.leaveBal) return notify("Ta'til qoldig'i yetarli emas!");
+        emp.leaveBal -= lv.days;
+        lv.status = "Tasdiqlandi";
+        notify("Ta'til tasdiqlandi!");
+      } else {
+        lv.status = "Rad etildi";
+        notify("Ta'til rad etildi!");
+      }
+      save();
+    }
+
+    function setFilter(f, btn) {
+      leaveFilter = f;
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    }
+
+    function render() {
+      document.getElementById("kpi-emps").textContent = state.employees.length;
+      document.getElementById("kpi-depts").textContent = new Set(state.employees.map(e => e.dept)).size;
+      document.getElementById("kpi-present").textContent = state.employees.filter(e => e.presentToday).length;
+      document.getElementById("kpi-leaves").textContent = state.leaves.filter(l => l.status === "Kutilmoqda").length;
+
+      document.getElementById("l-emp").innerHTML = state.employees.map(e =>
+        `<option value="${e.id}">${e.name} (Qoldiq: ${e.leaveBal} kun)</option>`
+      ).join("");
+
+      const q = document.getElementById("emp-search").value.trim().toLowerCase();
+      const filteredEmps = state.employees.filter(e =>
+        e.name.toLowerCase().includes(q) || e.dept.toLowerCase().includes(q) || e.pos.toLowerCase().includes(q)
+      );
+
+      document.getElementById("tbl-emps").innerHTML = filteredEmps.map((e, i) => {
+        const pay = (e.worked * e.salary).toLocaleString("uz-UZ") + " so'm";
+        const badge = e.presentToday
+          ? `<button class="btn-sm btn-ok" onclick="toggleAttendance(${e.id})">Ishda ✓</button>`
+          : `<button class="btn-sm btn-ghost" onclick="toggleAttendance(${e.id})">Kelmagan</button>`;
+        return `<tr><td>${i + 1}</td><td><strong>${e.name}</strong></td><td>${e.dept}</td><td>${e.pos}</td><td>${e.worked} kun</td><td>${e.leaveBal} kun</td><td>${pay}</td><td>${badge}</td></tr>`;
+      }).join("");
+
+      const filteredLeaves = state.leaves.filter(l => leaveFilter === "all" || l.status === leaveFilter);
+      document.getElementById("tbl-leaves").innerHTML = filteredLeaves.map((l, i) => {
+        const emp = state.employees.find(e => e.id === l.empId);
+        let badge = `<span class="badge b-warn">Kutilmoqda</span>`;
+        if (l.status === "Tasdiqlandi") badge = `<span class="badge b-ok">Tasdiqlandi</span>`;
+        if (l.status === "Rad etildi") badge = `<span class="badge b-danger">Rad etildi</span>`;
+        const actions = l.status === "Kutilmoqda"
+          ? `<button class="btn-sm btn-ok" onclick="handleLeave(${l.id}, true)">Tasdiqlash</button> <button class="btn-sm btn-danger" onclick="handleLeave(${l.id}, false)">Rad etish</button>`
+          : "—";
+        return `<tr><td>${i + 1}</td><td><strong>${emp ? emp.name : "-"}</strong></td><td>${emp ? emp.dept : "-"}</td><td>${l.days} kun</td><td>${l.reason}</td><td>${badge}</td><td>${actions}</td></tr>`;
+      }).join("");
+    }
+    render();
+  </script>
+</body>
+</html>
